@@ -25,9 +25,9 @@ app.get('/', (req, res) => {
     res.json({ message: "Bienvenue sur l'API Cinéma" })
 })
 
-// Liste des films (filtres facultatifs : genre, annee)
+// Liste des films (filtres facultatifs : genre, annee, dureeMax)
 app.get('/api/films', (req, res) => {
-    const { genre, annee } = req.query
+    const { genre, annee, dureeMax } = req.query
     let resultat = films
 
     if (genre !== undefined) {
@@ -40,6 +40,14 @@ app.get('/api/films', (req, res) => {
             return res.status(400).json({ message: "L'année doit être un nombre" })
         }
         resultat = resultat.filter(f => f.annee === anneeNombre)
+    }
+
+    if (dureeMax !== undefined) {
+        const dureeNombre = Number(dureeMax)
+        if (dureeMax === '' || isNaN(dureeNombre)) {
+            return res.status(400).json({ message: 'La durée doit être un nombre' })
+        }
+        resultat = resultat.filter(f => f.duree <= dureeNombre)
     }
 
     res.json(resultat)
@@ -83,8 +91,12 @@ app.get('/api/films/:id', (req, res) => {
     res.json(film)
 })
 
-// Liste des réalisateurs
+// Liste des réalisateurs (filtre facultatif : pays)
 app.get('/api/realisateurs', (req, res) => {
+    const { pays } = req.query
+    if (pays !== undefined) {
+        return res.json(realisateurs.filter(r => r.pays === pays))
+    }
     res.json(realisateurs)
 })
 
