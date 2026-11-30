@@ -45,6 +45,31 @@ app.get('/api/films', (req, res) => {
     res.json(resultat)
 })
 
+// Attention : ces routes doivent être placées AVANT /api/films/:id,
+// sinon "nombre", "aleatoire" et "plus-long" seraient pris pour un identifiant.
+
+// Nombre total de films
+app.get('/api/films/nombre', (req, res) => {
+    res.json({ total: films.length })
+})
+
+// Film au hasard
+app.get('/api/films/aleatoire', (req, res) => {
+    const index = Math.floor(Math.random() * films.length)
+    res.json(films[index])
+})
+
+// Film le plus long
+app.get('/api/films/plus-long', (req, res) => {
+    let plusLong = films[0]
+    for (const film of films) {
+        if (film.duree > plusLong.duree) {
+            plusLong = film
+        }
+    }
+    res.json(plusLong)
+})
+
 // Détail d'un film
 app.get('/api/films/:id', (req, res) => {
     const id = Number(req.params.id)
