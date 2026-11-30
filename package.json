@@ -1,5 +1,5 @@
 {
-  "name": "axel-api-cinema",
+  "name": "antonio-api-cinema",
   "version": "1.0.0",
   "description": "",
   "main": "app.js",
@@ -9,16 +9,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/axelsantin743-sys/axel-api-cinema.git"
+    "url": "git+https://github.com/contactantoniovieira-afk/Antonio-api-cinema.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Antonio Vieira",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/axelsantin743-sys/axel-api-cinema/issues"
+    "url": "https://github.com/contactantoniovieira-afk/Antonio-api-cinema/issues"
   },
-  "homepage": "https://github.com/axelsantin743-sys/axel-api-cinema#readme",
+  "homepage": "https://github.com/contactantoniovieira-afk/Antonio-api-cinema#readme",
   "dependencies": {
     "express": "^5.3.0"
   },

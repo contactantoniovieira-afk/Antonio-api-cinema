@@ -1,4 +1,4 @@
-# axel-api-cinema
+# Antonio-api-cinema
 
 API REST réalisée avec **Express** qui permet de consulter une liste de films et de réalisateurs (mini-projet API Cinéma).
 
