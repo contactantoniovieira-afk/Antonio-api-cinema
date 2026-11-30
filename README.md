@@ -32,7 +32,7 @@ Erreurs renvoyées sous la forme `{ "message": "..." }` :
 
 ## Tests avec Postman
 
-La collection **API Cinéma** est dans le dossier `postman/collections/API Cinéma/`. Elle contient un dossier par version (v0 à v5 + Bonus) et chaque requête a des tests automatiques (onglet *Scripts* → *Post-response*) qui vérifient le code HTTP et le contenu de la réponse.
+La collection **API Cinéma** est dans le dossier `postman/collections/API Cinéma/`. Elle contient un dossier par version (v0 à v5) et chaque requête a des tests automatiques (onglet *Scripts* → *Post-response*) qui vérifient le code HTTP et le contenu de la réponse.
 
 Pour lancer les tests :
 1. démarrer le serveur avec `npm run dev` ;
