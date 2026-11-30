@@ -25,9 +25,24 @@ app.get('/', (req, res) => {
     res.json({ message: "Bienvenue sur l'API Cinéma" })
 })
 
-// Liste des films
+// Liste des films (filtres facultatifs : genre, annee)
 app.get('/api/films', (req, res) => {
-    res.json(films)
+    const { genre, annee } = req.query
+    let resultat = films
+
+    if (genre !== undefined) {
+        resultat = resultat.filter(f => f.genre === genre)
+    }
+
+    if (annee !== undefined) {
+        const anneeNombre = Number(annee)
+        if (annee === '' || isNaN(anneeNombre)) {
+            return res.status(400).json({ message: "L'année doit être un nombre" })
+        }
+        resultat = resultat.filter(f => f.annee === anneeNombre)
+    }
+
+    res.json(resultat)
 })
 
 // Détail d'un film
