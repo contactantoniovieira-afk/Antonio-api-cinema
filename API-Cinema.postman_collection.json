@@ -1,0 +1,1223 @@
+{
+  "info": {
+    "name": "API Cinéma",
+    "description": "Tests du mini-projet API Cinéma (versions 0 à 5 + bonus). Lancer le serveur avec `npm run dev` puis exécuter la collection (Run).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "v0 - Mise en place",
+      "item": [
+        {
+          "name": "GET /  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.eql({ message: \"Bienvenue sur l'API Cinéma\" }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "v1 - Liste des films",
+      "item": [
+        {
+          "name": "Tous les films  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.be.an('array').with.lengthOf(8); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "v2 - Détail d'un film",
+      "item": [
+        {
+          "name": "Film 1 (Inception)  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().titre).to.eql(\"Inception\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Film 7 (Parasite)  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().titre).to.eql(\"Parasite\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films/7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films",
+                "7"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Film 42 introuvable  →  404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.eql({ message: \"Film introuvable\" }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films/42",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films",
+                "42"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Id non numérique  →  400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.eql({ message: \"L'identifiant doit être un nombre\" }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films/inception",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films",
+                "inception"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "v3 - Filtrer les films",
+      "item": [
+        {
+          "name": "Sans filtre  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.be.an('array').with.lengthOf(8); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ]
+            }
+          }
+        },
+        {
+          "name": "genre=animation  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([4,5,8]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?genre=animation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "animation"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "genre=science-fiction  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([1,2]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?genre=science-fiction",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "science-fiction"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "genre=western  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?genre=western",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "western"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "annee=2001  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([4,6]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?annee=2001",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "annee",
+                  "value": "2001"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "annee=1990  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?annee=1990",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "annee",
+                  "value": "1990"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "annee=deux-mille  →  400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.eql({ message: \"L'année doit être un nombre\" }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?annee=deux-mille",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "annee",
+                  "value": "deux-mille"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "genre=animation&annee=2001  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([4]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?genre=animation&annee=2001",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "animation"
+                },
+                {
+                  "key": "annee",
+                  "value": "2001"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "genre=comedie&annee=2010  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?genre=comedie&annee=2010",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "comedie"
+                },
+                {
+                  "key": "annee",
+                  "value": "2010"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "v4 - Statistiques et film au hasard",
+      "item": [
+        {
+          "name": "Nombre de films  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.eql({ total: 8 }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films/nombre",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films",
+                "nombre"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Film aléatoire  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.have.property('titre'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films/aleatoire",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films",
+                "aleatoire"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Film le plus long  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().titre).to.eql(\"Interstellar\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films/plus-long",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films",
+                "plus-long"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Film 3 (The Dark Knight)  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().titre).to.eql(\"The Dark Knight\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films",
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Film 42 introuvable  →  404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.eql({ message: \"Film introuvable\" }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films/42",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films",
+                "42"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "v5 - Les réalisateurs",
+      "item": [
+        {
+          "name": "Tous les réalisateurs  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.be.an('array').with.lengthOf(4); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/realisateurs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "realisateurs"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Réalisateur 2 (Miyazaki)  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().nom).to.eql(\"Hayao Miyazaki\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/realisateurs/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "realisateurs",
+                "2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Réalisateur 9 introuvable  →  404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.eql({ message: \"Réalisateur introuvable\" }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/realisateurs/9",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "realisateurs",
+                "9"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Id non numérique  →  400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.eql({ message: \"L'identifiant doit être un nombre\" }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/realisateurs/nolan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "realisateurs",
+                "nolan"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Films du réalisateur 1  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([1,2,3]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/realisateurs/1/films",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "realisateurs",
+                "1",
+                "films"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Films du réalisateur 2  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([4,5,8]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/realisateurs/2/films",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "realisateurs",
+                "2",
+                "films"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Films du réalisateur 9  →  404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.eql({ message: \"Réalisateur introuvable\" }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/realisateurs/9/films",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "realisateurs",
+                "9",
+                "films"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Films - id non numérique  →  400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.eql({ message: \"L'identifiant doit être un nombre\" }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/realisateurs/nolan/films",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "realisateurs",
+                "nolan",
+                "films"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bonus - Filtres supplémentaires",
+      "item": [
+        {
+          "name": "dureeMax=120  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([5,8]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?dureeMax=120",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "dureeMax",
+                  "value": "120"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "dureeMax=122  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([5,6,8]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?dureeMax=122",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "dureeMax",
+                  "value": "122"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "genre=animation&dureeMax=120  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([5,8]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?genre=animation&dureeMax=120",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "animation"
+                },
+                {
+                  "key": "dureeMax",
+                  "value": "120"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "genre=action&dureeMax=120  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?genre=action&dureeMax=120",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "action"
+                },
+                {
+                  "key": "dureeMax",
+                  "value": "120"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "dureeMax=long  →  400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json()).to.eql({ message: \"La durée doit être un nombre\" }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/films?dureeMax=long",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "films"
+              ],
+              "query": [
+                {
+                  "key": "dureeMax",
+                  "value": "long"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "pays=japon  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(r => r.nom)).to.eql(['Hayao Miyazaki']); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/realisateurs?pays=japon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "realisateurs"
+              ],
+              "query": [
+                {
+                  "key": "pays",
+                  "value": "japon"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "pays=italie  →  200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Réponse JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Contenu attendu\", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([]); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/realisateurs?pays=italie",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "realisateurs"
+              ],
+              "query": [
+                {
+                  "key": "pays",
+                  "value": "italie"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
