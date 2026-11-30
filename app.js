@@ -30,6 +30,19 @@ app.get('/api/films', (req, res) => {
     res.json(films)
 })
 
+// Détail d'un film
+app.get('/api/films/:id', (req, res) => {
+    const id = Number(req.params.id)
+    if (isNaN(id)) {
+        return res.status(400).json({ message: "L'identifiant doit être un nombre" })
+    }
+    const film = films.find(f => f.id === id)
+    if (!film) {
+        return res.status(404).json({ message: 'Film introuvable' })
+    }
+    res.json(film)
+})
+
 app.listen(PORT, () => {
     console.log(`Serveur démarré sur http://localhost:${PORT}`)
 })
