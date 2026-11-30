@@ -3,8 +3,31 @@ const express = require('express')
 const app = express()
 const PORT = 3000
 
+const realisateurs = [
+    { id: 1, nom: 'Christopher Nolan', pays: 'royaume-uni' },
+    { id: 2, nom: 'Hayao Miyazaki', pays: 'japon' },
+    { id: 3, nom: 'Jean-Pierre Jeunet', pays: 'france' },
+    { id: 4, nom: 'Bong Joon-ho', pays: 'coree-du-sud' }
+]
+
+const films = [
+    { id: 1, titre: 'Inception', annee: 2010, genre: 'science-fiction', duree: 148, realisateurId: 1 },
+    { id: 2, titre: 'Interstellar', annee: 2014, genre: 'science-fiction', duree: 169, realisateurId: 1 },
+    { id: 3, titre: 'The Dark Knight', annee: 2008, genre: 'action', duree: 152, realisateurId: 1 },
+    { id: 4, titre: 'Le Voyage de Chihiro', annee: 2001, genre: 'animation', duree: 125, realisateurId: 2 },
+    { id: 5, titre: 'Mon voisin Totoro', annee: 1988, genre: 'animation', duree: 86, realisateurId: 2 },
+    { id: 6, titre: "Le Fabuleux Destin d'Amélie Poulain", annee: 2001, genre: 'comedie', duree: 122, realisateurId: 3 },
+    { id: 7, titre: 'Parasite', annee: 2019, genre: 'thriller', duree: 132, realisateurId: 4 },
+    { id: 8, titre: 'Le Château ambulant', annee: 2004, genre: 'animation', duree: 119, realisateurId: 2 }
+]
+
 app.get('/', (req, res) => {
     res.json({ message: "Bienvenue sur l'API Cinéma" })
+})
+
+// Liste des films
+app.get('/api/films', (req, res) => {
+    res.json(films)
 })
 
 app.listen(PORT, () => {
