@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/realisateurs/2"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code 200", () => pm.response.to.have.status(200));
+      pm.test("Réponse JSON", () => pm.response.to.be.json);
+      pm.test("Contenu attendu", () => { pm.expect(pm.response.json().nom).to.eql("Hayao Miyazaki"); });
+    language: text/javascript
+order: 2000

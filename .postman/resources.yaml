@@ -2,6 +2,10 @@
 workspace:
   id: b160be93-0ad5-4946-b759-1c0823078080
 
+cloudResources:
+  collections:
+    ../postman/collections/API Cinéma: df0f0526-399e-4c02-86c5-dbb11066875b
+
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
 #localResources:

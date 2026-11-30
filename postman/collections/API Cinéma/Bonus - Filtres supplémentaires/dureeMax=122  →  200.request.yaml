@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/films?dureeMax=122"
+method: GET
+queryParams:
+  dureeMax: "122"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code 200", () => pm.response.to.have.status(200));
+      pm.test("Réponse JSON", () => pm.response.to.be.json);
+      pm.test("Contenu attendu", () => { pm.expect(pm.response.json().map(f => f.id)).to.eql([5,6,8]); });
+    language: text/javascript
+order: 2000

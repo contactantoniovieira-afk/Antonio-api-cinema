@@ -1,0 +1,4 @@
+$kind: collection
+description: Tests du mini-projet API Cinéma (versions 0 à 5 + bonus). Lancer le serveur avec `npm run dev` puis exécuter la collection (Run).
+variables:
+  baseUrl: http://localhost:3000

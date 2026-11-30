@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/films?annee=deux-mille"
+method: GET
+queryParams:
+  annee: deux-mille
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code 400", () => pm.response.to.have.status(400));
+      pm.test("Réponse JSON", () => pm.response.to.be.json);
+      pm.test("Contenu attendu", () => { pm.expect(pm.response.json()).to.eql({ message: "L'année doit être un nombre" }); });
+    language: text/javascript
+order: 7000
