@@ -83,6 +83,37 @@ app.get('/api/films/:id', (req, res) => {
     res.json(film)
 })
 
+// Liste des réalisateurs
+app.get('/api/realisateurs', (req, res) => {
+    res.json(realisateurs)
+})
+
+// Détail d'un réalisateur
+app.get('/api/realisateurs/:id', (req, res) => {
+    const id = Number(req.params.id)
+    if (isNaN(id)) {
+        return res.status(400).json({ message: "L'identifiant doit être un nombre" })
+    }
+    const realisateur = realisateurs.find(r => r.id === id)
+    if (!realisateur) {
+        return res.status(404).json({ message: 'Réalisateur introuvable' })
+    }
+    res.json(realisateur)
+})
+
+// Films d'un réalisateur
+app.get('/api/realisateurs/:id/films', (req, res) => {
+    const id = Number(req.params.id)
+    if (isNaN(id)) {
+        return res.status(400).json({ message: "L'identifiant doit être un nombre" })
+    }
+    const realisateur = realisateurs.find(r => r.id === id)
+    if (!realisateur) {
+        return res.status(404).json({ message: 'Réalisateur introuvable' })
+    }
+    res.json(films.filter(f => f.realisateurId === id))
+})
+
 app.listen(PORT, () => {
     console.log(`Serveur démarré sur http://localhost:${PORT}`)
 })
